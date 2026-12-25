@@ -1,0 +1,16 @@
+{
+	"name": "First-DFPro",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "c8e40efa-ce35-4d57-bcb8-4896af9c2c21",
+		"tenantId": "4a9b266d-9806-49b9-8369-d730473a676a"
+	}
+}
