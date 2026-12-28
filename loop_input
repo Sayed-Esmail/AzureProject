@@ -20,13 +20,13 @@
 {
 "schema":"dbo",
 "table":"DimDate",
-"cdccolumn":"updated_at",
+"cdccolumn":"date",
 "from_date":""
 },
 {
 "schema":"dbo",
 "table":"FactStream",
-"cdccolumn":"updated_at",
+"cdccolumn":"stream_timestamp",
 "from_date":""
 }
 ]
