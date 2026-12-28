@@ -1,0 +1,84 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "First-DFPro"
+		},
+		"AzureSqlData_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AzureSqlData'"
+		},
+		"deltalake_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'deltalake'"
+		},
+		"AzureSqlData_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "azureproserv.database.windows.net"
+		},
+		"AzureSqlData_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "azuresayeddb"
+		},
+		"AzureSqlData_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "adminsayed"
+		},
+		"deltalake_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://sayedazurestorage.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "First-DFPro_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"AzureSqlData_password": {
+						"value": "[parameters('AzureSqlData_password')]"
+					},
+					"deltalake_accountKey": {
+						"value": "[parameters('deltalake_accountKey')]"
+					},
+					"AzureSqlData_properties_typeProperties_server": {
+						"value": "[parameters('AzureSqlData_properties_typeProperties_server')]"
+					},
+					"AzureSqlData_properties_typeProperties_database": {
+						"value": "[parameters('AzureSqlData_properties_typeProperties_database')]"
+					},
+					"AzureSqlData_properties_typeProperties_userName": {
+						"value": "[parameters('AzureSqlData_properties_typeProperties_userName')]"
+					},
+					"deltalake_properties_typeProperties_url": {
+						"value": "[parameters('deltalake_properties_typeProperties_url')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
